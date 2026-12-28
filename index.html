@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IBSAM MD - WhatsApp Bot</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#070b16;color:#fff;padding-bottom:95px}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:#0b1120;position:sticky;top:0}
+.logo{font-weight:bold;font-size:18px}
+.coins{background:#1a1608;color:#fc3;border:1px solid #654;padding:6px 12px;border-radius:20px;font-weight:bold}
+.profile{background:#141c30;padding:6px 12px;border-radius:20px;font-size:14px}
+.card{background:linear-gradient(160deg,#101a30,#0a0f1e);border:1px solid #22345c;border-radius:22px;margin:16px;padding:20px}
+.avatar{width:84px;height:84px;border-radius:50%;background:linear-gradient(135deg,#36c,#93f);display:flex;align-items:center;justify-content:center;font-size:42px;border:3px solid #2a3f6e}
+.badge{display:inline-block;background:#06281c;color:#3f9;border:1px solid #14532d;padding:5px 10px;border-radius:20px;font-size:11px;font-weight:bold;margin:14px 6px 0 0}
+.badge2{background:#101c38;color:#9cf;border-color:#234}
+h1{font-size:27px;margin:14px 0 8px}
+h1 span{color:#6af}
+p{color:#9fb0cc;line-height:1.5;font-size:15px}
+.features{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0;color:#cfe0ff;font-size:14px}
+.status{background:#080d1a;border:1px solid #1c2a4a;border-radius:16px;padding:16px;margin:16px 0}
+.status small{color:#7d8fb3;letter-spacing:2px}
+.dot{float:right;width:10px;height:10px;background:#3f9;border-radius:50%;box-shadow:0 0 12px #3f9}
+.btn{width:100%;padding:16px;border:0;border-radius:16px;font-size:16px;font-weight:bold;margin-top:10px;cursor:pointer}
+.primary{background:linear-gradient(90deg,#2f7bff,#7b5cff);color:#fff}
+.dark{background:#141c30;color:#dfe8ff;border:1px solid #26365c}
+.tabs{display:flex;background:#080d1a;border:1px solid #1c2a4a;border-radius:16px;padding:5px;gap:5px}
+.tabs button{flex:1;padding:13px;border:0;border-radius:12px;background:transparent;color:#8fa3c4;font-weight:bold;cursor:pointer}
+.tabs button.on{background:#1a2745;color:#fff}
+.steps{margin:16px 0;display:grid;gap:9px}
+.step{background:#0a1122;border:1px solid #1c2a4a;border-radius:13px;padding:14px;color:#8fa3c4}
+.step b{color:#6af;margin-right:10px}
+.step.on{color:#fff;border-color:#2f7bff}
+label{font-weight:bold;display:block;margin:14px 0 8px}
+input{width:100%;padding:16px;border-radius:14px;border:1px solid #26365c;background:#080d1a;color:#fff;font-size:16px;outline:none}
+input:focus{border-color:#2f7bff}
+.prefix{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.prefix button{background:#141c30;color:#cfe0ff;border:1px solid #26365c;padding:8px 12px;border-radius:20px;cursor:pointer}
+#result{display:none;margin-top:16px;background:#06281c;border:1px solid #14532d;border-radius:16px;padding:18px;text-align:center}
+#code{font-size:32px;letter-spacing:6px;font-weight:bold;color:#3f9;margin:8px 0}
+nav{position:fixed;bottom:12px;left:12px;right:12px;background:rgba(16,24,44,.96);border:1px solid #26365c;border-radius:24px;display:flex;justify-content:space-around;padding:10px 4px}
+nav a{color:#8fa3c4;text-decoration:none;text-align:center;font-size:11px}
+nav a.on{color:#fff}
+nav span{display:block;font-size:20px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">☰ WhatsApp Bots</div>
+<div class="coins">🪙 0</div>
+<div class="profile">👤 Alone Ibrah ▾</div>
+</header>
+
+<div class="card">
+<div class="avatar">🤖</div>
+<span class="badge">● CLOUD CLUSTER · LIVE NODE</span>
+<span class="badge badge2">✓ Verified Multi-Device</span>
+<h1>Deploy <span>IBSAM MD</span> WhatsApp Bot</h1>
+<p>Unganisha bot yako kwa sekunde 30 kwa pair code ya herufi 8 au QR scan, bila server yako mwenyewe.</p>
+<div class="features"><span>⚡ 127+ APIs</span><span>🧠 AI Engine</span><span>📶 99.99% Uptime</span><span>🛡️ Anti-Ban Shield</span></div>
+<div class="status"><small>SESSION STATUS</small><span class="dot"></span><h3 style="margin-top:6px">Standby · Ready</h3><p>Cloud node tz-01 online</p></div>
+<button class="btn primary">⚙️ Bot Settings Panel</button>
+<button class="btn dark">⚡ Reaction Studio</button>
+</div>
+
+<div class="card">
+<div class="tabs">
+<button id="tabPair" class="on" onclick="tab(true)">📱 8-Letter Pair Code</button>
+<button id="tabQr" onclick="tab(false)">▦ Instant QR Scan</button>
+</div>
+<div class="steps">
+<div class="step on" id="s1"><b>01</b> Number</div>
+<div class="step" id="s2"><b>02</b> Pair Code</div>
+<div class="step" id="s3"><b>03</b> Linked</div>
+</div>
+<div id="pairBox">
+<label>WhatsApp Phone Number</label>
+<input id="num" type="tel" placeholder="e.g. 255712345678 (with country code)">
+<div class="prefix">
+<button onclick="pre('255')">TZ +255</button>
+<button onclick="pre('254')">KE +254</button>
+<button onclick="pre('256')">UG +256</button>
+<button onclick="pre('234')">NG +234</button>
+<button onclick="pre('91')">IN +91</button>
+</div>
+<button class="btn primary" onclick="generate()">🔗 Generate Pair Code</button>
+<div id="result"><p>Pair code yako:</p><div id="code">----</div><p id="note"></p></div>
+</div>
+<div id="qrBox" style="display:none;text-align:center;padding:26px 0">
+<div style="font-size:90px">▦</div>
+<p>QR itaonekana hapa baada ya kuunganisha server.</p>
+</div>
+</div>
+
+<nav>
+<a href="#"><span>🏠</span>Home</a>
+<a href="#" class="on"><span>🤖</span>Bots</a>
+<a href="#"><span>🛠️</span>Tools</a>
+<a href="#"><span>✨</span>AI</a>
+<a href="#"><span>👤</span>Account</a>
+</nav>
+
+<script>
+function tab(pair){
+ document.getElementById('tabPair').className=pair?'on':'';
+ document.getElementById('tabQr').className=pair?'':'on';
+ document.getElementById('pairBox').style.display=pair?'block':'none';
+ document.getElementById('qrBox').style.display=pair?'none':'block';
+}
+function pre(c){document.getElementById('num').value=c}
+function generate(){
+ let n=document.getElementById('num').value.replace(/\D/g,'');
+ if(n.length<10){alert('Weka namba sahihi yenye country code, mfano 255712345678');return}
+ document.getElementById('s1').className='step';
+ document.getElementById('s2').className='step on';
+ let r=document.getElementById('result');r.style.display='block';
+ document.getElementById('code').textContent='WAIT';
+ document.getElementById('note').textContent='Muonekano umekamilika. Pair code halisi inahitaji server ya backend iunganishwe.';
+}
+</script>
+</body>
+</html>
