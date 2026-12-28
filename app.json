@@ -1,0 +1,24 @@
+{
+  "name": "IBSAM-MD-BOT",
+  "description": "IBSAM MD WhatsApp Bot",
+  "repository": "https://github.com/aloneibrah-source/IBSAM-MD-BOT",
+  "keywords": ["whatsapp", "bot", "nodejs"],
+  "env": {
+    "OWNER_NUMBER": {
+      "description": "Namba ya mmiliki, mfano 255616360461",
+      "required": true
+    },
+    "BOT_NAME": {
+      "description": "Jina la bot",
+      "value": "IBSAM MD",
+      "required": false
+    },
+    "PREFIX": {
+      "description": "Alama ya amri",
+      "value": ".",
+      "required": false
+    }
+  },
+  "buildpacks": [{ "url": "heroku/nodejs" }],
+  "formation": { "worker": { "quantity": 1, "size": "basic" } }
+}
