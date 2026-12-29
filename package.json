@@ -1,18 +1,14 @@
 {
-  "name": "ibsam-md-bot",
+  "name": "ibsam-md",
   "version": "1.0.0",
-  "description": "IBSAM MD WhatsApp Bot",
-  "main": "sula.js",
+  "main": "index.js",
+  "type": "commonjs",
   "scripts": {
-    "start": "node sula.js"
+    "start": "node index.js"
   },
-  "author": "IBSAM",
-  "license": "MIT",
   "dependencies": {
-    "@whiskeysockets/baileys": "^6.7.9",
-    "pino": "^9.5.0"
-  },
-  "engines": {
-    "node": ">=18"
+    "@whiskeysockets/baileys": "latest",
+    "pino": "latest",
+    "express": "latest"
   }
 }
