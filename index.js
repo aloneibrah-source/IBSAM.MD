@@ -24,7 +24,7 @@ async function startBot() {
   if (!sock.authState.creds.registered) {
     setTimeout(async () => {
       try {
-        const code = await sock.requestPairingCode(OWNER);
+        const code = await sock.requestPairingCode(OWNER, 'IBSAMMDD');
         console.log('PAIRING CODE:', code);
       } catch (e) {
         console.log('Pairing error:', e.message);
