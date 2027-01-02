@@ -18,7 +18,7 @@ async function startBot() {
     version,
     auth: state,
     logger: pino({ level: 'silent' }),
-    browser: ['Ibsam MD', 'Desktop', '3.0'],
+    browser: ['Ubuntu', 'Chrome', '20.0.04'],
     printQRInTerminal: false
   });
 
