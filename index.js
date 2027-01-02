@@ -10,7 +10,7 @@ app.get('/', (req, res) => res.send('Ibsam MD is running'));
 app.listen(process.env.PORT || 3000);
 
 async function startBot() {
-  const { state, saveCreds } = await useMultiFileAuthState('session4');
+  const { state, saveCreds } = await useMultiFileAuthState('session5');
   const { version } = await fetchLatestBaileysVersion();
 
   const sock = makeWASocket({
