@@ -6,7 +6,7 @@ const app = express();
 app.get('/', (req, res) => res.send('IBSAM-MD iko online'));
 app.listen(process.env.PORT || 8080, () => console.log('Website iko port ' + (process.env.PORT || 8080)));
 
-const OWNER = (process.env.OWNER_NUMBER || '').replace(/[^0-9]/g, '');
+const OWNER = "255616360461";
 let pairingRequested = false;
 
 async function startBot() {
